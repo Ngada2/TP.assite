@@ -26,4 +26,6 @@ Le modèle UML, la réservation de vols, la planification, l'équipage et la vé
 
 Organisation du binôme : travail en parallèle sur les mêmes fonctionnalités, comparaison des solutions, puis ajustements en commun.
 
-Mohamed Ngada NDOYE (`Ngada2`). Les contributions assistées sont détaillées dans [JOURNAL_IA.md](JOURNAL_IA.md).
+Mohamed Ngada NDOYE (`Ngada2`) et Enzo GAUDIOT.
+
+Les contributions assistées sont détaillées dans [JOURNAL_IA.md](JOURNAL_IA.md).
