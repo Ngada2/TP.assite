@@ -16,5 +16,5 @@ Le point d’entrée affiche un message de démarrage.
 ## Répartition du travail
 
 - Mohamed Ngada NDOYE (`Ngada2`)
-- Second membre et répartition des classes à renseigner selon le travail réellement réalisé.
-- Les contributions de ChatGPT sont déclarées dans `JOURNAL_IA.md`.
+- Second membre et répartition détaillée : non renseignés.
+- Les contributions assistées sont documentées dans `JOURNAL_IA.md`.
