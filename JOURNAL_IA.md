@@ -3,7 +3,6 @@
 | Date | Issue / PR | Outil | Demande faite à l'IA | Gardé dans la PR | Rejeté / corrigé (pourquoi) |
 |---|---|---|---|---|---|
 | 03/12/2026 | #1 / #2 | ChatGPT | Créer les méthodes d'ajout, de recherche, de modification et de suppression. | Une classe générique `StockageCrud` et 17 vérifications. | Les doublons, identifiants vides et objets nuls sont refusés pour éviter les erreurs de stockage. |
-
 | 03/12/2026 | #7 / #12 | ChatGPT | Consultation et annulation des réservations | Service générique et 6 vérifications | Conservation des réservations annulées ; statut métier à raccorder. |
 | 03/12/2026 | #9 / #13 | ChatGPT | Consultation et annulation des vols | Service générique et 6 vérifications | Conservation des vols annulés ; conséquences sur les réservations à intégrer. |
 | 03/12/2026 | #10 / #14 | ChatGPT | Affectation d'un avion disponible | Service de sélection et 5 vérifications | Pas de changement si aucun avion disponible ; contrôle horaire à raccorder. |
@@ -14,4 +13,4 @@ Le CRUD utilise une `LinkedHashMap` pour retrouver les objets par identifiant et
 
 La compilation sous Java 21 et les 17 vérifications ont réussi. Les tests couvrent notamment les doublons, les identifiants inexistants et les valeurs nulles.
 
-Les données sont encore stockées en mémoire. L'intégration aux classes métier et les tests JUnit restent à faire. Les PR #2, #12, #13 et #14 sont ouvertes. Les quatre séries de tests autonomes (34 vérifications au total) ont été compilées et exécutées sous Java 21. Les sources testées correspondent aux fichiers GitHub. Les services utilisent des objets de démonstration ; ils ne constituent pas encore une application intégrée.
+Les données sont encore stockées en mémoire. L'intégration aux classes métier et les tests JUnit restent à faire. Les PR #2, #12, #13 et #14 sont ouvertes. Les quatre séries de tests autonomes (34 vérifications au total) ont été compilées et exécutées sous Java 21. Les sources testées correspondent aux fichiers GitHub. Les services sont testés indépendamment du modèle métier ; la version intégrée est disponible sur `exemple/modele-complet`.
