@@ -1,6 +1,6 @@
-# Contribution IA — Stockage CRUD
+# Stockage CRUD
 
-Issue #1, pull request #2. Code produit par ChatGPT ; revue humaine en attente.
+Issue #1 — PR #2.
 
 ## Utilisation
 
@@ -32,10 +32,6 @@ Vérification du 3 décembre 2026 : les deux fichiers récupérés depuis GitHub
 - La liste retournée est indépendante du stockage, mais les objets eux-mêmes restent des références.
 - Le modèle métier n'est pas encore implémenté et l'intégration à Maven reste à réaliser.
 
-## Informations pour le journal IA
+## Suivi
 
-| Date | Issue / PR | Outil | Demande | Gardé | Rejeté / corrigé (pourquoi) |
-|---|---|---|---|---|---|
-| 03/12/2026 | #1 / #2 | ChatGPT | CRUD générique et vérifications | À décider par le binôme après revue | À compléter par le binôme |
-
-Ce tableau documente la contribution et ne constitue pas une validation humaine.
+Voir le [journal des contributions](../JOURNAL_IA.md).
