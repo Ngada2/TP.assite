@@ -42,7 +42,7 @@ La [compilation Maven et les 27 tests JUnit](https://github.com/Ngada2/TP.assite
 ## Contributions
 
 - Mohamed Ngada NDOYE (`Ngada2`)
-- Enzo GAUDIOT
+- Enzo GAUDIOT (`enzogaudiot`)
 
 Organisation du binôme : travail en parallèle sur les mêmes fonctionnalités, comparaison des solutions, puis ajustements en commun.
 

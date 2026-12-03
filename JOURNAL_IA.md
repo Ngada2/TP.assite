@@ -19,4 +19,4 @@ Le CRUD utilise une `LinkedHashMap` pour retrouver les objets par identifiant et
 
 La compilation sous Java 21 et les 17 vérifications ont réussi. Les tests couvrent notamment les doublons, les identifiants inexistants et les valeurs nulles.
 
-Les données sont stockées en mémoire. La compilation Maven et les 27 tests JUnit sont validés (run 47167497754). Les PR #2, #12, #13 et #14 restent ouvertes. PR d’intégration #15 : brouillon, revue humaine en attente. Releases : non publiées.
+Les données sont stockées en mémoire. La compilation Maven et les 27 tests JUnit sont validés (run 47167497754). Les PR #2, #12, #13 et #14 restent ouvertes. PR #16 : approuvée par enzogaudiot et fusionnée dans main ; CI main validée (run 47174862033). PR #15 : brouillon de référence. Releases : non publiées.
