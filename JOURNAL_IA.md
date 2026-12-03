@@ -8,8 +8,9 @@
 | 03/12/2026 | #10 / #14 | ChatGPT | Affectation d'un avion disponible | Service de sélection et 5 vérifications | Pas de changement si aucun avion disponible ; contrôle horaire à raccorder. |
 | 03/12/2026 | PR #3 | ChatGPT | Socle Maven et point d'entrée | Projet Java 21 et README | Compilation Maven vérifiée sur la branche d'intégration. |
 | 03/12/2026 | integration/apercu | ChatGPT | Préparer une branche d'essai intégrée | JUnit et configuration Maven | 34 vérifications autonomes ; Maven et JUnit réussis sur GitHub Actions (run 47158346020). |
+| 03/12/2026 | integration/apercu | ChatGPT | Élargir la couverture JUnit | 8 nouveaux cas limites en plus des 4 séries initiales | GitHub Actions vert : run 47163373038. |
 
-| 03/12/2026 | integration/apercu | ChatGPT | Élargir la couverture JUnit | 8 nouveaux cas limites en plus des 4 séries initiales | Résultat de la nouvelle exécution à vérifier. |
+| 03/12/2026 | exemple/modele-complet | ChatGPT | Exemple de modèle UML, services, menu et tests d'intégration | Exemple de référence séparé du rendu | Code des zones Humain généré pour étude, non attesté comme travail étudiant. |
 
 ## Bilan technique
 
@@ -17,4 +18,4 @@ Le CRUD utilise une `LinkedHashMap` pour retrouver les objets par identifiant et
 
 La compilation sous Java 21 et les 17 vérifications ont réussi. Les tests couvrent notamment les doublons, les identifiants inexistants et les valeurs nulles.
 
-Les données sont encore stockées en mémoire. L'intégration aux classes métier reste à faire. Les PR #2, #12, #13 et #14 sont ouvertes. Les quatre séries de tests autonomes (34 vérifications au total) ont été compilées et exécutées sous Java 21. Les sources testées correspondent aux fichiers GitHub. Les services utilisent des objets de démonstration ; ils ne constituent pas encore une application intégrée.
+Les données sont stockées en mémoire. Les PR #2, #12, #13 et #14 restent ouvertes. Les deux exécutions précédentes de Maven ont réussi. L'exemple du modèle intégré ajoute huit tests métier ; leur résultat doit être vérifié par la CI sur cette branche. Le modèle et les méthodes réservées au travail humain sont fournis ici comme exemple d'étude et ne constituent pas une réalisation humaine ni une release conforme au sujet.
