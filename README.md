@@ -41,4 +41,6 @@ La [dernière exécution GitHub Actions](https://github.com/Ngada2/TP.assite/act
 
 ## Contributions
 
+Organisation du binôme : travail en parallèle sur les mêmes fonctionnalités, comparaison des solutions, puis ajustements en commun.
+
 Les contributions assistées sont documentées dans [JOURNAL_IA.md](JOURNAL_IA.md).
