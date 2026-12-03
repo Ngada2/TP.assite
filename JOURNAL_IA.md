@@ -10,4 +10,4 @@ Le CRUD utilise une `LinkedHashMap` pour retrouver les objets par identifiant et
 
 La compilation sous Java 21 et les 17 vérifications ont réussi. Les tests couvrent notamment les doublons, les identifiants inexistants et les valeurs nulles.
 
-Les données sont encore stockées en mémoire. L'intégration aux classes métier et les tests JUnit restent à faire. La PR #2 est ouverte et sa revue humaine n'a pas encore eu lieu.
+Les données sont encore stockées en mémoire. L'intégration aux classes métier et les tests JUnit restent à faire. PR #2 : ouverte, revue humaine en attente.
