@@ -16,5 +16,6 @@ Le point d’entrée affiche un message de démarrage.
 ## Répartition du travail
 
 - Mohamed Ngada NDOYE (`Ngada2`)
-- Organisation du binôme : travail en parallèle sur les mêmes fonctionnalités, comparaison des solutions, puis ajustements en commun. Le nom du second membre n'est pas renseigné.
+- Enzo GAUDIOT
+- Organisation du binôme : travail en parallèle sur les mêmes fonctionnalités, comparaison des solutions, puis ajustements en commun.
 - Les contributions assistées sont documentées dans `JOURNAL_IA.md`.
