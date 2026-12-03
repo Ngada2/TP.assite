@@ -1,6 +1,20 @@
 # Journal IA — Groupe 7
 
-| Date | Issue / PR | Outil | Demande faite à l’IA | Proposé | Validation ou correction |
+| Date | Issue / PR | Outil | Demande faite à l'IA | Gardé dans la PR | Rejeté / corrigé (pourquoi) |
 |---|---|---|---|---|---|
-| 03/12/2026 | PR #3 | ChatGPT | Préparer le socle Maven et le backlog initial | Configuration Maven, point d’entrée, README, journal et brouillons des issues | Point d’entrée compilé et exécuté avec le JDK 21. PR ouverte. Compilation Maven à vérifier. |
-| 03/12/2026 | Issue #1 / PR #2 | ChatGPT | Implémenter le CRUD générique | Stockage en mémoire et vérifications autonomes | La PR rapporte 17 vérifications réussies. Revue et fusion étudiantes à effectuer. |
+| 03/12/2026 | #1 / #2 | ChatGPT | Créer les méthodes d'ajout, de recherche, de modification et de suppression. | Une classe générique `StockageCrud` et 17 vérifications. | Les doublons, identifiants vides et objets nuls sont refusés pour éviter les erreurs de stockage. |
+
+| 03/12/2026 | #7 / #12 | ChatGPT | Consultation et annulation des réservations | Service générique et 6 vérifications | Conservation des réservations annulées ; statut métier à raccorder. |
+| 03/12/2026 | #9 / #13 | ChatGPT | Consultation et annulation des vols | Service générique et 6 vérifications | Conservation des vols annulés ; conséquences sur les réservations à intégrer. |
+| 03/12/2026 | #10 / #14 | ChatGPT | Affectation d'un avion disponible | Service de sélection et 5 vérifications | Pas de changement si aucun avion disponible ; contrôle horaire à raccorder. |
+
+| 03/12/2026 | PR #3 | ChatGPT | Socle Maven et point d'entrée | Projet Java 21 et README | Exécution Maven non vérifiée. |
+| 03/12/2026 | integration/apercu | ChatGPT | Préparer une branche d'essai intégrée | JUnit et configuration Maven | 34 vérifications autonomes réussies ; lancement JUnit à vérifier. |
+
+## Bilan technique
+
+Le CRUD utilise une `LinkedHashMap` pour retrouver les objets par identifiant et conserver leur ordre d'insertion. La méthode `lister()` renvoie une copie de la liste afin d'éviter une suppression accidentelle dans le stockage.
+
+La compilation sous Java 21 et les 17 vérifications ont réussi. Les tests couvrent notamment les doublons, les identifiants inexistants et les valeurs nulles.
+
+Les données sont encore stockées en mémoire. L'intégration aux classes métier et les tests JUnit restent à faire. Les PR #2, #12, #13 et #14 sont ouvertes. Les quatre séries de tests autonomes (34 vérifications au total) ont été compilées et exécutées sous Java 21. Les sources testées correspondent aux fichiers GitHub. Les services utilisent des objets de démonstration ; ils ne constituent pas encore une application intégrée.
