@@ -1,7 +1,96 @@
 package org.example;
 
+import fr.isep.compagnie.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Gestion de compagnie aérienne — Groupe 7");
+        Compagnie c = new Compagnie();
+        try (Scanner sc = new Scanner(System.in)) {
+            while (true) {
+                System.out.println("\n--- Gestion de compagnie aérienne ---");
+                System.out.println("1. Ajouter un aéroport | 2. Ajouter un avion");
+                System.out.println("3. Ajouter un passager | 4. Ajouter un pilote | 5. Ajouter personnel cabine");
+                System.out.println("6. Planifier un vol | 7. Affecter un avion | 8. Affecter un équipage");
+                System.out.println("9. Réserver | 10. Consulter une réservation | 11. Annuler une réservation");
+                System.out.println("12. Lister les vols | 13. Annuler un vol | 14. Planning du jour choisi");
+                System.out.println("15. Lister les personnes | 16. Lister les réservations");
+                System.out.println("17. Modifier horaires | 18. Modifier réservation | 19. Lister avions/aéroports");
+                System.out.println("0. Quitter");
+                if (!sc.hasNextLine()) break;
+                String choix = sc.nextLine().trim();
+                if (choix.equals("0")) break;
+                try {
+                    switch (choix) {
+                        case "1" -> resultat(c.ajouterAeroport(new Aeroport(lire(sc,"Code"), lire(sc,"Nom"),
+                                lire(sc,"Ville"), lire(sc,"Description"))));
+                        case "2" -> resultat(c.ajouterAvion(new Avion(lire(sc,"Immatriculation"), lire(sc,"Modèle"),
+                                Integer.parseInt(lire(sc,"Capacité")))));
+                        case "3" -> resultat(c.ajouterPersonne(new Passager(lire(sc,"Identifiant"), lire(sc,"Nom"),
+                                lire(sc,"Adresse"), lire(sc,"Contact"), lire(sc,"Passeport"))));
+                        case "4" -> resultat(c.ajouterPersonne(new Pilote(lire(sc,"Identifiant"), lire(sc,"Nom"),
+                                lire(sc,"Adresse"), lire(sc,"Contact"), lire(sc,"Numéro employé"),
+                                LocalDate.parse(lire(sc,"Date embauche AAAA-MM-JJ")), lire(sc,"Licence"),
+                                Integer.parseInt(lire(sc,"Heures de vol")))));
+                        case "5" -> resultat(c.ajouterPersonne(new PersonnelCabine(lire(sc,"Identifiant"), lire(sc,"Nom"),
+                                lire(sc,"Adresse"), lire(sc,"Contact"), lire(sc,"Numéro employé"),
+                                LocalDate.parse(lire(sc,"Date embauche AAAA-MM-JJ")), lire(sc,"Qualification"))));
+                        case "6" -> {
+                            String numero = lire(sc,"Numéro de vol");
+                            Aeroport origine = c.obtenirAeroport(lire(sc,"Code origine"));
+                            Aeroport destination = c.obtenirAeroport(lire(sc,"Code destination"));
+                            if (origine == null || destination == null) {
+                                System.out.println("Aéroport inconnu"); break;
+                            }
+                            resultat(c.planifierVol(new Vol(numero, origine, destination, dateHeure(sc,"Départ"), dateHeure(sc,"Arrivée"))));
+                        }
+                        case "7" -> resultat(c.affecterAvion(lire(sc,"Numéro de vol")));
+                        case "8" -> resultat(c.affecterEquipage(lire(sc,"Numéro de vol"),
+                                lire(sc,"Identifiant pilote"), liste(sc,"Identifiants cabine séparés par des virgules")));
+                        case "9" -> afficher(c.reserverVol(lire(sc,"Numéro réservation"), lire(sc,"Identifiant passager"),
+                                liste(sc,"Numéros de vols séparés par des virgules")));
+                        case "10" -> afficher(c.obtenirReservations(lire(sc,"Numéro réservation")));
+                        case "11" -> resultat(c.annulerReservation(lire(sc,"Numéro réservation")));
+                        case "12" -> c.listerVols().forEach(System.out::println);
+                        case "13" -> resultat(c.annulerVol(lire(sc,"Numéro de vol")));
+                        case "14" -> c.planning(LocalDate.parse(lire(sc,"Date AAAA-MM-JJ"))).forEach(System.out::println);
+                        case "15" -> c.listerPersonnes().forEach(p -> System.out.println(p.obtenirInfos()));
+                        case "16" -> c.listerReservations().forEach(System.out::println);
+                        case "17" -> resultat(c.modifierVol(lire(sc,"Numéro de vol"), dateHeure(sc,"Départ"), dateHeure(sc,"Arrivée")));
+                        case "18" -> resultat(c.modifierReservation(lire(sc,"Numéro réservation"),
+                                liste(sc,"Numéros de vols séparés par des virgules")));
+                        case "19" -> {
+                            c.listerAvions().forEach(a -> System.out.println(a.getImmatriculation()+" - "+a.getModele()+" - "+a.getCapacite()));
+                            c.listerAeroports().forEach(System.out::println);
+                        }
+                        default -> System.out.println("Choix inconnu.");
+                    }
+                } catch (RuntimeException e) {
+                    if (!sc.hasNextLine()) break;
+                    System.out.println("Saisie invalide : " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    private static String lire(Scanner sc, String message) {
+        System.out.print(message + " : ");
+        return sc.nextLine().trim();
+    }
+    private static LocalDateTime dateHeure(Scanner sc, String message) {
+        return LocalDateTime.parse(lire(sc,message+" AAAA-MM-JJTHH:MM"));
+    }
+    private static List<String> liste(Scanner sc, String message) {
+        return Arrays.stream(lire(sc,message).split(",")).map(String::trim).toList();
+    }
+    private static void resultat(boolean ok) {
+        System.out.println(ok ? "Opération réussie." : "Opération refusée.");
+    }
+    private static void afficher(Object o) {
+        System.out.println(o == null ? "Introuvable ou opération refusée." : o);
     }
 }
