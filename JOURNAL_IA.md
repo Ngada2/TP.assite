@@ -1,15 +1,13 @@
 # Journal IA — Groupe 7
 
-Ce fichier trace les contributions de l'IA. Les décisions de revue et d'intégration sont à renseigner par les étudiants après leur vérification.
-
-| Date | Issue / PR | Outil | Demande faite à l'IA | Gardé | Rejeté / corrigé (pourquoi) |
+| Date | Issue / PR | Outil | Demande faite à l'IA | Gardé dans la PR | Rejeté / corrigé (pourquoi) |
 |---|---|---|---|---|---|
-| 03/12/2026 | #1 / #2 | ChatGPT | Implémenter le CRUD générique, préparer ses tests et documenter son utilisation | En attente de revue humaine | En attente de revue humaine |
+| 03/12/2026 | #1 / #2 | ChatGPT | Créer les méthodes d'ajout, de recherche, de modification et de suppression. | Une classe générique `StockageCrud` et 17 vérifications. | Les doublons, identifiants vides et objets nuls sont refusés pour éviter les erreurs de stockage. |
 
-## Vérification technique
+## Bilan technique
 
-Le code du CRUD et ses tests autonomes ont été compilés avec Java 21 et les 17 assertions ont réussi. Les fichiers sources vérifiés correspondent aux blobs Git de la branche `feat/ia-crud`. Il reste à intégrer le CRUD au modèle métier et à Maven, puis à écrire les tests JUnit demandés pour la séance 2.
+Le CRUD utilise une `LinkedHashMap` pour retrouver les objets par identifiant et conserver leur ordre d'insertion. La méthode `lister()` renvoie une copie de la liste afin d'éviter une suppression accidentelle dans le stockage.
 
-## Revue du binôme
+La compilation sous Java 21 et les 17 vérifications ont réussi. Les tests couvrent notamment les doublons, les identifiants inexistants et les valeurs nulles.
 
-À compléter par les étudiants : commentaire argumenté, éventuelles corrections et décision de fusion. Aucune revue humaine ni fusion n'est attestée à ce stade.
+Les données sont encore stockées en mémoire. L'intégration aux classes métier et les tests JUnit restent à faire. La PR #2 est ouverte et sa revue humaine n'a pas encore eu lieu.
