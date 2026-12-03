@@ -9,7 +9,7 @@
 | 03/12/2026 | PR #3 | ChatGPT | Socle Maven et point d'entrée | Projet Java 21 et README | Compilation Maven vérifiée sur la branche d'intégration. |
 | 03/12/2026 | integration/apercu | ChatGPT | Préparer une branche d'essai intégrée | JUnit et configuration Maven | 34 vérifications autonomes ; Maven et JUnit réussis sur GitHub Actions (run 47158346020). |
 | 03/12/2026 | integration/apercu | ChatGPT | Élargir la couverture JUnit | 8 nouveaux cas limites en plus des 4 séries initiales | GitHub Actions vert : run 47163373038. |
-| 03/12/2026 | exemple/modele-complet | ChatGPT | Exemple de modèle UML, services, menu et tests d'intégration | Modèle de référence, menu et tests | Implémentation de référence générée par IA, y compris les méthodes des zones Humain. |
+| 03/12/2026 | exemple/modele-complet | ChatGPT | Exemple de modèle UML, services, menu et tests d'intégration | Modèle de référence, menu et tests | Modèle de référence généré avec ChatGPT (y compris les méthodes classées Humain). |
 | 03/12/2026 | exemple/modele-complet | ChatGPT | Compléter les opérations CRUD et la gestion du remplacement d'équipage | Modifications des métadonnées, suppressions contrôlées et trois tests | Contrôle de capacité et préservation des relations. |
 | 03/12/2026 | exemple/modele-complet | ChatGPT | Bonus statistiques et rapports | Bilan de vol, classement des destinations, recettes et quatre tests JUnit | Données déclarées manuellement, exclusion des vols annulés et refus des doublons. |
 
@@ -19,4 +19,4 @@ Le CRUD utilise une `LinkedHashMap` pour retrouver les objets par identifiant et
 
 La compilation sous Java 21 et les 17 vérifications ont réussi. Les tests couvrent notamment les doublons, les identifiants inexistants et les valeurs nulles.
 
-Les données sont stockées en mémoire. Les PR #2, #12, #13 et #14 restent ouvertes. Les deux exécutions précédentes de Maven ont réussi. Le modèle intégré compte onze tests métier supplémentaires. La compilation et les 23 tests JUnit ont été validés par GitHub Actions (run 47165182034). La branche de référence n'est pas fusionnée ; aucune revue humaine ni release n'est enregistrée.
+Les données sont stockées en mémoire. La compilation Maven et les 27 tests JUnit sont validés (run 47167497754). Les PR #2, #12, #13 et #14 restent ouvertes. PR d’intégration #15 : brouillon, revue humaine en attente. Releases : non publiées.
