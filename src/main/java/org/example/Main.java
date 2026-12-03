@@ -1,6 +1,7 @@
 package org.example;
 
 import fr.isep.compagnie.*;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -10,6 +11,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Compagnie c = new Compagnie();
+        RapportStatistiques rapport = new RapportStatistiques(c);
         try (Scanner sc = new Scanner(System.in)) {
             while (true) {
                 System.out.println("\n--- Gestion de compagnie aérienne ---");
@@ -22,6 +24,7 @@ public class Main {
                 System.out.println("17. Modifier horaires | 18. Modifier réservation | 19. Lister avions/aéroports");
                 System.out.println("20. Modifier personne | 21. Modifier aéroport | 22. Modifier avion");
                 System.out.println("23. Supprimer un élément | 24. Consulter un vol | 25. Consulter un rôle");
+                System.out.println("26. Enregistrer un bilan de vol | 27. Statistiques");
                 System.out.println("0. Quitter");
                 if (!sc.hasNextLine()) break;
                 String choix = sc.nextLine().trim();
@@ -89,6 +92,10 @@ public class Main {
                         }
                         case "24" -> afficher(c.obtenirVol(lire(sc,"Numéro de vol")));
                         case "25" -> afficher(c.obtenirRole(lire(sc,"Numéro employé")));
+                        case "26" -> resultat(rapport.enregistrerBilan(lire(sc,"Numéro de vol"),
+                                Integer.parseInt(lire(sc,"Passagers transportés")),
+                                new BigDecimal(lire(sc,"Recettes en EUR (point décimal)"))));
+                        case "27" -> rapport.afficher();
                         default -> System.out.println("Choix inconnu.");
                     }
                 } catch (RuntimeException e) {

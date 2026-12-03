@@ -11,6 +11,7 @@
 | 03/12/2026 | integration/apercu | ChatGPT | Élargir la couverture JUnit | 8 nouveaux cas limites en plus des 4 séries initiales | GitHub Actions vert : run 47163373038. |
 | 03/12/2026 | exemple/modele-complet | ChatGPT | Exemple de modèle UML, services, menu et tests d'intégration | Modèle de référence, menu et tests | Implémentation de référence générée par IA, y compris les méthodes des zones Humain. |
 | 03/12/2026 | exemple/modele-complet | ChatGPT | Compléter les opérations CRUD et la gestion du remplacement d'équipage | Modifications des métadonnées, suppressions contrôlées et trois tests | Contrôle de capacité et préservation des relations. |
+| 03/12/2026 | exemple/modele-complet | ChatGPT | Bonus statistiques et rapports | Bilan de vol, classement des destinations, recettes et quatre tests JUnit | Données déclarées manuellement, exclusion des vols annulés et refus des doublons. |
 
 ## Bilan technique
 

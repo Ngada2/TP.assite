@@ -33,11 +33,11 @@ Le programme démarre avec un menu en console et des données vides.
 
 ## Choix techniques
 
-Les identifiants sont uniques dans chaque registre. Les créneaux contigus sont autorisés et les chevauchements refusés. Une réservation peut contenir plusieurs vols ; si un vol est annulé, les réservations qui le contiennent sont intégralement annulées et leurs places libérées. Les suppressions physiques des vols et réservations sont limitées aux éléments annulés ; les objets référencés ne peuvent pas être supprimés. Les contrôles d'équipage passent par Compagnie. Les données ne sont pas persistantes. Le menu permet également de modifier les coordonnées, les métadonnées des aéroports et les modèles/capacités des appareils, de consulter un vol ou un rôle et de supprimer un élément sans casser ses relations. Les identifiants et attributs spécifiques aux sous-types restent fixes. Le bonus statistiques et revenus n'est pas implémenté.
+Les identifiants sont uniques dans chaque registre. Les créneaux contigus sont autorisés et les chevauchements refusés. Une réservation peut contenir plusieurs vols ; si un vol est annulé, les réservations qui le contiennent sont intégralement annulées et leurs places libérées. Les suppressions physiques des vols et réservations sont limitées aux éléments annulés ; les objets référencés ne peuvent pas être supprimés. Les contrôles d'équipage passent par Compagnie. Les données ne sont pas persistantes. Le menu permet également de modifier les coordonnées, les métadonnées des aéroports et les modèles/capacités des appareils, de consulter un vol ou un rôle et de supprimer un élément sans casser ses relations. Les identifiants et attributs spécifiques aux sous-types restent fixes. Les options 26 et 27 permettent de saisir le bilan d'un vol dont l'heure d'arrivée est passée, puis de consulter le nombre de vols, les passagers transportés, les recettes déclarées en euros et les destinations les plus fréquentées. Un bilan par vol non annulé ; les recettes et les passagers sont saisis manuellement, sans système de paiement ni preuve de transport. Les bilans des vols annulés sont exclus du rapport.
 
 ## Tests
 
-La [dernière exécution GitHub Actions](https://github.com/Ngada2/TP.assite/actions/runs/47165182034) a validé la compilation Maven et la suite de 23 tests JUnit : 12 tests de services et 11 tests métier.
+La [dernière exécution GitHub Actions](https://github.com/Ngada2/TP.assite/actions/runs/47165182034) a validé la compilation Maven et la suite de 23 tests JUnit : 12 tests de services et 11 tests métier. Quatre nouveaux tests couvrent les statistiques et seront exécutés par la CI.
 
 ## Contributions
 
