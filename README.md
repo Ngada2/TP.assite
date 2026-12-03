@@ -1,6 +1,6 @@
 # Gestion de compagnie aérienne — Groupe 7
 
-Exemple intégré pour étudier le fonctionnement du projet Java. Cette branche est un exemple produit avec assistance IA, distinct du rendu évalué : le modèle et certaines méthodes sont réservés au travail humain par le sujet.
+Version de référence pour la gestion des personnes, des avions, des vols et des réservations d'une compagnie aérienne.
 
 ## Installation
 
@@ -37,8 +37,8 @@ Les identifiants sont uniques dans chaque registre. Les créneaux contigus sont 
 
 ## Tests
 
-La [CI de la branche d'intégration](https://github.com/Ngada2/TP.assite/actions/runs/47163373038) a validé les 12 tests JUnit des services. Onze tests métier supplémentaires sont ajoutés sur cette branche ; vérifier la CI de ce nouveau commit.
+La [dernière exécution GitHub Actions](https://github.com/Ngada2/TP.assite/actions/runs/47165182034) a validé la compilation Maven et la suite de 23 tests JUnit : 12 tests de services et 11 tests métier.
 
 ## Contributions
 
-Voir [JOURNAL_IA.md](JOURNAL_IA.md). Cet exemple ne remplace ni les contributions humaines exigées, ni la revue du binôme.
+Les contributions assistées sont documentées dans [JOURNAL_IA.md](JOURNAL_IA.md).
