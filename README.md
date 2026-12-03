@@ -16,11 +16,11 @@ Le programme principal affiche le message de démarrage. Les services de stockag
 
 ## Tests
 
-Le [premier build Maven](https://github.com/Ngada2/TP.assite/actions/runs/47158346020) est passé. Les tests couvrent les doublons, les identifiants absents, la conservation de l'ordre d'insertion et la sélection d'un avion disponible. La nouvelle suite de 12 méthodes JUnit doit encore être validée par la CI.
+Le [premier build Maven](https://github.com/Ngada2/TP.assite/actions/runs/47158346020) est passé. Les tests couvrent les doublons, les identifiants absents, la conservation de l'ordre d'insertion et la sélection d'un avion disponible. La [suite de 12 méthodes JUnit](https://github.com/Ngada2/TP.assite/actions/runs/47166956093) est validée.
 
 ## État du projet
 
-Le modèle UML, la réservation de vols, la planification, l'équipage et la vérification des chevauchements horaires ne sont pas encore implémentés. Les PR sont ouvertes ; aucune release publiée.
+Cette branche regroupe les services génériques. Le modèle UML et les fonctionnalités métier intégrées sont disponibles sur `exemple/modele-complet`. Les PR restent ouvertes ; aucune release n'est publiée.
 
 ## Contributions
 
