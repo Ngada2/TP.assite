@@ -106,6 +106,45 @@ class CompagnieTest {
         assertFalse(c.supprimerAeroport("CDG"));
     }
 
+    @Test void modificationMetadonnees() {
+        assertTrue(c.modifierPersonne("P1","Alice Martin","Lyon","contact3"));
+        assertEquals("Alice Martin",p.getNom());
+        assertFalse(c.modifierPersonne("P1","Nouveau","","contact3"));
+        assertEquals("Alice Martin",p.getNom());
+        assertTrue(c.modifierAeroport("CDG","Paris CDG","Paris","Terminal"));
+        assertEquals("Paris CDG",a.getNom());
+        assertTrue(c.modifierAvion("F-A1","A321",2));
+        c.affecterAvion("V1");
+        assertNotNull(p.reserverVol(c,"R1",List.of("V1")));
+        assertNotNull(q.reserverVol(c,"R2",List.of("V1")));
+        assertFalse(c.modifierAvion("F-A1","A321",1));
+        assertEquals(2,avion.getCapacite());
+    }
+
+    @Test void suppressionRespecteLesRelations() {
+        c.affecterAvion("V1");
+        p.reserverVol(c,"R1",List.of("V1"));
+        assertFalse(c.supprimerPersonne("P1"));
+        assertFalse(c.supprimerVol("V1"));
+        assertTrue(c.annulerVol("V1"));
+        assertFalse(c.supprimerVol("V1"));
+        assertTrue(c.supprimerReservation("R1"));
+        assertTrue(c.supprimerVol("V1"));
+        assertTrue(c.supprimerPersonne("P1"));
+    }
+
+    @Test void remplacementEquipageLibereAncienMembre() {
+        LocalDate date = LocalDate.of(2020,1,1);
+        c.ajouterPersonne(new Pilote("E1","Paul","Paris","contact","EMP1",date,"LIC",500));
+        c.ajouterPersonne(new Pilote("E3","Tom","Paris","contact","EMP3",date,"LIC",500));
+        c.ajouterPersonne(new PersonnelCabine("E2","Eva","Paris","contact","EMP2",date,"Cabine"));
+        c.ajouterPersonne(new PersonnelCabine("E4","Mia","Paris","contact","EMP4",date,"Cabine"));
+        assertTrue(c.affecterEquipage("V1","E1",List.of("E2")));
+        assertTrue(c.affecterEquipage("V1","E3",List.of("E4")));
+        assertEquals(1,v1.getCabine().size());
+        assertTrue(c.affecterEquipage("V3","E1",List.of("E2")));
+    }
+
     @Test void validationHoraires() {
         assertThrows(IllegalArgumentException.class, () -> new Vol("V4",a,b,t,t));
         assertThrows(IllegalArgumentException.class, () -> new Avion("X","A320",0));

@@ -116,8 +116,7 @@ public class Compagnie {
                     || !employeDisponible(cabine, v, depart, arrivee)) return false;
             equipe.add(cabine);
         }
-        v.affecterPilote(pilote);
-        for (PersonnelCabine cabine : equipe) v.ajouterCabine(cabine);
+        v.remplacerEquipage(pilote, equipe);
         return true;
     }
 
@@ -189,6 +188,21 @@ public class Compagnie {
             if (!r.estAnnulee() && r.getVols().contains(v)) annulerReservation(r.getNumeroReservation());
         }
         return gestionVols.annulerVol(numero);
+    }
+
+    public boolean modifierPersonne(String id, String nom, String adresse, String contact) {
+        Personne p = obtenirPersonne(id);
+        return p != null && p.modifierInfos(nom, adresse, contact);
+    }
+
+    public boolean modifierAeroport(String id, String nom, String ville, String description) {
+        Aeroport a = obtenirAeroport(id);
+        return a != null && a.modifierInfos(nom, ville, description);
+    }
+
+    public boolean modifierAvion(String id, String modele, int capacite) {
+        Avion a = obtenirAvion(id);
+        return a != null && a.modifierInfos(modele, capacite);
     }
 
     public boolean supprimerReservation(String numero) {

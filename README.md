@@ -33,11 +33,11 @@ Le programme démarre avec un menu en console et des données vides.
 
 ## Choix techniques
 
-Les identifiants sont uniques dans chaque registre. Les créneaux contigus sont autorisés et les chevauchements refusés. Une réservation peut contenir plusieurs vols ; si un vol est annulé, les réservations qui le contiennent sont intégralement annulées et leurs places libérées. Les suppressions physiques des vols et réservations sont limitées aux éléments annulés ; les objets référencés ne peuvent pas être supprimés. Les contrôles d'équipage passent par Compagnie. Les données ne sont pas persistantes. Les modifications des coordonnées, des métadonnées des aéroports et des appareils ne sont pas encore exposées par le menu. Le bonus statistiques et revenus n'est pas implémenté.
+Les identifiants sont uniques dans chaque registre. Les créneaux contigus sont autorisés et les chevauchements refusés. Une réservation peut contenir plusieurs vols ; si un vol est annulé, les réservations qui le contiennent sont intégralement annulées et leurs places libérées. Les suppressions physiques des vols et réservations sont limitées aux éléments annulés ; les objets référencés ne peuvent pas être supprimés. Les contrôles d'équipage passent par Compagnie. Les données ne sont pas persistantes. Le menu permet également de modifier les coordonnées, les métadonnées des aéroports et les modèles/capacités des appareils, de consulter un vol ou un rôle et de supprimer un élément sans casser ses relations. Les identifiants et attributs spécifiques aux sous-types restent fixes. Le bonus statistiques et revenus n'est pas implémenté.
 
 ## Tests
 
-La [CI de la branche d'intégration](https://github.com/Ngada2/TP.assite/actions/runs/47163373038) a validé les 12 tests JUnit des services. Huit tests métier supplémentaires sont ajoutés sur cette branche ; vérifier la CI de ce nouveau commit.
+La [CI de la branche d'intégration](https://github.com/Ngada2/TP.assite/actions/runs/47163373038) a validé les 12 tests JUnit des services. Onze tests métier supplémentaires sont ajoutés sur cette branche ; vérifier la CI de ce nouveau commit.
 
 ## Contributions
 

@@ -20,6 +20,8 @@ public class Main {
                 System.out.println("12. Lister les vols | 13. Annuler un vol | 14. Planning du jour choisi");
                 System.out.println("15. Lister les personnes | 16. Lister les réservations");
                 System.out.println("17. Modifier horaires | 18. Modifier réservation | 19. Lister avions/aéroports");
+                System.out.println("20. Modifier personne | 21. Modifier aéroport | 22. Modifier avion");
+                System.out.println("23. Supprimer un élément | 24. Consulter un vol | 25. Consulter un rôle");
                 System.out.println("0. Quitter");
                 if (!sc.hasNextLine()) break;
                 String choix = sc.nextLine().trim();
@@ -67,6 +69,26 @@ public class Main {
                             c.listerAvions().forEach(a -> System.out.println(a.getImmatriculation()+" - "+a.getModele()+" - "+a.getCapacite()));
                             c.listerAeroports().forEach(System.out::println);
                         }
+                        case "20" -> resultat(c.modifierPersonne(lire(sc,"Identifiant"), lire(sc,"Nom"),
+                                lire(sc,"Adresse"), lire(sc,"Contact")));
+                        case "21" -> resultat(c.modifierAeroport(lire(sc,"Code"), lire(sc,"Nom"),
+                                lire(sc,"Ville"), lire(sc,"Description")));
+                        case "22" -> resultat(c.modifierAvion(lire(sc,"Immatriculation"), lire(sc,"Modèle"),
+                                Integer.parseInt(lire(sc,"Capacité"))));
+                        case "23" -> {
+                            String type = lire(sc,"Type : personne, aeroport, avion, vol ou reservation");
+                            String id = lire(sc,"Identifiant");
+                            resultat(switch (type) {
+                                case "personne" -> c.supprimerPersonne(id);
+                                case "aeroport" -> c.supprimerAeroport(id);
+                                case "avion" -> c.supprimerAvion(id);
+                                case "vol" -> c.supprimerVol(id);
+                                case "reservation" -> c.supprimerReservation(id);
+                                default -> false;
+                            });
+                        }
+                        case "24" -> afficher(c.obtenirVol(lire(sc,"Numéro de vol")));
+                        case "25" -> afficher(c.obtenirRole(lire(sc,"Numéro employé")));
                         default -> System.out.println("Choix inconnu.");
                     }
                 } catch (RuntimeException e) {

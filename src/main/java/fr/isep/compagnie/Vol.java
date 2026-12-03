@@ -62,6 +62,12 @@ public class Vol {
         return !estAnnule() && p != null && !cabine.contains(p) && cabine.add(p);
     }
 
+    void remplacerEquipage(Pilote p, List<PersonnelCabine> equipe) {
+        pilote = p;
+        cabine.clear();
+        cabine.addAll(equipe);
+    }
+
     public boolean modifierVol(LocalDateTime depart, LocalDateTime arrivee) {
         if (estAnnule() || depart == null || arrivee == null || !depart.isBefore(arrivee)
                 || (avion != null && !avion.verifierDisponibilite(depart, arrivee, this))) return false;

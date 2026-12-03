@@ -12,10 +12,12 @@
 
 | 03/12/2026 | exemple/modele-complet | ChatGPT | Exemple de modèle UML, services, menu et tests d'intégration | Exemple de référence séparé du rendu | Code des zones Humain généré pour étude, non attesté comme travail étudiant. |
 
+| 03/12/2026 | exemple/modele-complet | ChatGPT | Compléter les opérations CRUD et la gestion du remplacement d'équipage | Modifications des métadonnées, suppressions contrôlées et trois tests | Contrôle de capacité et préservation des relations. |
+
 ## Bilan technique
 
 Le CRUD utilise une `LinkedHashMap` pour retrouver les objets par identifiant et conserver leur ordre d'insertion. La méthode `lister()` renvoie une copie de la liste afin d'éviter une suppression accidentelle dans le stockage.
 
 La compilation sous Java 21 et les 17 vérifications ont réussi. Les tests couvrent notamment les doublons, les identifiants inexistants et les valeurs nulles.
 
-Les données sont stockées en mémoire. Les PR #2, #12, #13 et #14 restent ouvertes. Les deux exécutions précédentes de Maven ont réussi. L'exemple du modèle intégré ajoute huit tests métier ; leur résultat doit être vérifié par la CI sur cette branche. Le modèle et les méthodes réservées au travail humain sont fournis ici comme exemple d'étude et ne constituent pas une réalisation humaine ni une release conforme au sujet.
+Les données sont stockées en mémoire. Les PR #2, #12, #13 et #14 restent ouvertes. Les deux exécutions précédentes de Maven ont réussi. L'exemple du modèle intégré ajoute onze tests métier ; leur résultat doit être vérifié par la CI sur cette branche. Le modèle et les méthodes réservées au travail humain sont fournis ici comme exemple d'étude et ne constituent pas une réalisation humaine ni une release conforme au sujet.

@@ -6,8 +6,8 @@ import java.util.List;
 
 public class Avion {
     private final String immatriculation;
-    private final String modele;
-    private final int capacite;
+    private String modele;
+    private int capacite;
     private final List<Vol> vols = new ArrayList<>();
 
     public Avion(String immatriculation, String modele, int capacite) {
@@ -34,6 +34,20 @@ public class Avion {
                     && vol.getDateHeureDepart().isBefore(arrivee)) return false;
         }
         return true;
+    }
+
+    public boolean modifierInfos(String modele, int capacite) {
+        if (capacite <= 0) return false;
+        for (Vol vol : vols) {
+            if (!vol.estAnnule() && vol.listingPassager().size() > capacite) return false;
+        }
+        try {
+            this.modele = Texte.exiger(modele);
+            this.capacite = capacite;
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 
     public boolean affecterVol(Vol vol) {
