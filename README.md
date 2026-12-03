@@ -1,31 +1,49 @@
 # Gestion de compagnie aérienne — Groupe 7
 
-Branche d'intégration des services Java et de leurs tests.
+Version de référence pour la gestion des personnes, des avions, des vols et des réservations d'une compagnie aérienne.
 
-## Exécution
+## Installation
 
-Prérequis : JDK 21 et Maven.
+JDK 21 et Maven. Dans IntelliJ IDEA, ouvrir le dossier contenant le fichier pom.xml.
 
 ```sh
-mvn compile
+mvn clean verify
 java -cp target/classes org.example.Main
-mvn test
 ```
 
-Le programme principal affiche le message de démarrage. Les services de stockage, de consultation, d'annulation et d'affectation sont testés indépendamment du modèle métier.
+Le programme démarre avec un menu en console et des données vides.
+
+## Exemple d'utilisation
+
+1. Créer deux aéroports, par exemple CDG et LYS (option 1).
+2. Ajouter un avion F-A1, modèle A320, capacité 180 (option 2).
+3. Ajouter un passager P1, un pilote E1 et un membre cabine E2 (options 3 à 5).
+4. Planifier V1 de CDG à LYS avec des dates au format 2027-01-01T10:00 (option 6).
+5. Affecter un avion et l'équipage E1/E2 (options 7 et 8).
+6. Réserver V1 pour P1 avec le numéro R1 (option 9).
+7. Consulter, modifier ou annuler la réservation ; lister les vols et le planning.
+
+## Architecture
+
+- Personne, Passager, Employe, Pilote, PersonnelCabine : héritage et rôles.
+- Aeroport, Avion, Vol, Reservation : modèle de gestion.
+- Compagnie : coordination des opérations et vérifications.
+- StockageCrud et services : stockage et fonctions de recherche/annulation/affectation.
+- Main : menu console.
+
+## Choix techniques
+
+Les identifiants sont uniques dans chaque registre. Les créneaux contigus sont autorisés et les chevauchements refusés. Une réservation peut contenir plusieurs vols ; si un vol est annulé, les réservations qui le contiennent sont intégralement annulées et leurs places libérées. Les suppressions physiques des vols et réservations sont limitées aux éléments annulés ; les objets référencés ne peuvent pas être supprimés. Les contrôles d'équipage passent par Compagnie. Les données ne sont pas persistantes. Le menu permet également de modifier les coordonnées, les métadonnées des aéroports et les modèles/capacités des appareils, de consulter un vol ou un rôle et de supprimer un élément sans casser ses relations. Les identifiants et attributs spécifiques aux sous-types restent fixes. Les options 26 et 27 permettent de saisir le bilan d'un vol dont l'heure d'arrivée est passée, puis de consulter le nombre de vols, les passagers transportés, les recettes déclarées en euros et les destinations les plus fréquentées. Un bilan par vol non annulé ; les recettes et les passagers sont saisis manuellement, sans intégration à un système de paiement ou de suivi des embarquements. Les bilans des vols annulés sont exclus du rapport.
 
 ## Tests
 
-Le [premier build Maven](https://github.com/Ngada2/TP.assite/actions/runs/47158346020) est passé. Les tests couvrent les doublons, les identifiants absents, la conservation de l'ordre d'insertion et la sélection d'un avion disponible. La [suite de 12 méthodes JUnit](https://github.com/Ngada2/TP.assite/actions/runs/47166956093) est validée.
-
-## État du projet
-
-Cette branche regroupe les services génériques. Le modèle UML et les fonctionnalités métier intégrées sont disponibles sur `exemple/modele-complet`. Les PR restent ouvertes ; aucune release n'est publiée.
+La [compilation Maven et les 27 tests JUnit](https://github.com/Ngada2/TP.assite/actions/runs/47167497754) sont validés : 12 tests de services, 11 tests métier et 4 tests de statistiques.
 
 ## Contributions
 
+- Mohamed Ngada NDOYE (`Ngada2`)
+- Enzo GAUDIOT (`enzogaudiot`)
+
 Organisation du binôme : travail en parallèle sur les mêmes fonctionnalités, comparaison des solutions, puis ajustements en commun.
 
-Mohamed Ngada NDOYE (`Ngada2`) et Enzo GAUDIOT.
-
-Les contributions assistées sont détaillées dans [JOURNAL_IA.md](JOURNAL_IA.md).
+Les contributions assistées sont documentées dans [JOURNAL_IA.md](JOURNAL_IA.md).

@@ -8,7 +8,10 @@
 | 03/12/2026 | #10 / #14 | ChatGPT | Affectation d'un avion disponible | Service de sélection et 5 vérifications | Pas de changement si aucun avion disponible ; contrôle horaire à raccorder. |
 | 03/12/2026 | PR #3 | ChatGPT | Socle Maven et point d'entrée | Projet Java 21 et README | Compilation Maven vérifiée sur la branche d'intégration. |
 | 03/12/2026 | integration/apercu | ChatGPT | Préparer une branche d'essai intégrée | JUnit et configuration Maven | 34 vérifications autonomes ; Maven et JUnit réussis sur GitHub Actions (run 47158346020). |
-| 03/12/2026 | integration/apercu | ChatGPT | Élargir la couverture JUnit | 8 nouveaux cas limites en plus des 4 séries initiales | 12 tests JUnit validés (run 47166956093). |
+| 03/12/2026 | integration/apercu | ChatGPT | Élargir la couverture JUnit | 8 nouveaux cas limites en plus des 4 séries initiales | GitHub Actions vert : run 47163373038. |
+| 03/12/2026 | exemple/modele-complet | ChatGPT | Exemple de modèle UML, services, menu et tests d'intégration | Modèle de référence, menu et tests | Modèle de référence généré avec ChatGPT (y compris les méthodes classées Humain). |
+| 03/12/2026 | exemple/modele-complet | ChatGPT | Compléter les opérations CRUD et la gestion du remplacement d'équipage | Modifications des métadonnées, suppressions contrôlées et trois tests | Contrôle de capacité et préservation des relations. |
+| 03/12/2026 | exemple/modele-complet | ChatGPT | Bonus statistiques et rapports | Bilan de vol, classement des destinations, recettes et quatre tests JUnit | Données déclarées manuellement, exclusion des vols annulés et refus des doublons. |
 
 ## Bilan technique
 
@@ -16,4 +19,4 @@ Le CRUD utilise une `LinkedHashMap` pour retrouver les objets par identifiant et
 
 La compilation sous Java 21 et les 17 vérifications ont réussi. Les tests couvrent notamment les doublons, les identifiants inexistants et les valeurs nulles.
 
-Stockage en mémoire. Les 34 vérifications autonomes et les 12 tests JUnit sont validés sous Java 21. Cette branche teste les services indépendamment du modèle métier ; la version intégrée est disponible sur `exemple/modele-complet`. Les PR #2, #12, #13 et #14 sont ouvertes.
+Les données sont stockées en mémoire. La compilation Maven et les 27 tests JUnit sont validés (run 47167497754). Les PR #2, #12, #13 et #14 restent ouvertes. PR #16 : approuvée par enzogaudiot et fusionnée dans main ; CI main validée (run 47174862033). PR #15 : brouillon de référence. Releases : non publiées.
