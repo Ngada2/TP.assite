@@ -22,14 +22,14 @@ Outil utilisé : ChatGPT pour les interventions recensées ci-dessous.
 | 03/12/2026 | PR #15 | Génération des fonctionnalités avancées | Bilans de vol, classement des destinations, recettes et quatre tests JUnit ; données déclarées manuellement, exclusion des vols annulés et refus des doublons. |
 | 03/12/2026 | PR #17 | Assistance à la rédaction | Actualisation des statuts des PR, de la CI et de la publication de v0.1. |
 | 04/12/2026 | docs/journal-structure | Assistance à la rédaction | Réorganisation du journal selon le format de compte rendu ; conservation du détail des contributions, des adaptations et des résultats. |
-
 | 04/12/2026 | #21 / feat/api-vols-simulee | Génération du client API HTTP/JSON et du jeu d'offres simulées | OkHttp, Jackson, interface substituable et recherche par codes d'aéroport ; absence de clé en dur ; consultation séparée du planning, car les offres ne fournissent pas d'arrivée. Mockito ajouté au pom pour les tests à venir. |
-
 | 04/12/2026 | #20 / PR #26 | Génération des fonctions CSV et intégration au menu | Lecture UTF-8, contrôle des lignes et des doublons, export en ajout avec échappement des champs ; format complété par les horaires d'arrivée. |
 | 04/12/2026 | #21 / PR #26 | Import des offres API dans le registre | Client injecté via une interface ; durée estimée saisie par l'utilisateur, aéroports existants et contrôle des doublons. |
 | 04/12/2026 | PR #25 | Correction de la configuration Maven | BOM JUnit 5.11.4 pour aligner les dépendances transitives de Mockito ; CI de la PR réussie. |
-
 | 04/12/2026 | PR #26 | Génération de tests complémentaires de validation après implémentation | 8 tests CSV/API et un test d'annulation ; fichiers temporaires, Mockito sans réseau, contrôles des doublons, accents, erreurs et annulations répétées. Ces tests ne constituent pas les tests contrat préalables du binôme. |
+
+| 04/12/2026 | #23 / audit/annulation-siege | Audit des tests par injection de défaut | Suppression temporaire de la libération des places : trois échecs sur 36 tests ; restauration du code sur la branche d'audit sans modification de main. |
+| 04/12/2026 | #24 / docs/preparation-v1 | Mise à jour documentaire | Actualisation des résultats, des limites, des instructions et des notes de version proposées. |
 
 ## Démarche de travail
 
@@ -50,7 +50,7 @@ Le modèle de référence, les services, les méthodes métier, le menu et les t
 
 ## Résultats
 
-La compilation Maven sous Java 21 et les 27 tests JUnit ont réussi :
+La première version comportait 27 tests JUnit validés :
 
 - 12 tests de services.
 - 11 tests métier.
@@ -60,14 +60,16 @@ La compilation Maven sous Java 21 et les 27 tests JUnit ont réussi :
 - [CI après la PR #17](https://github.com/Ngada2/TP.assite/actions/runs/47185403757) validée.
 - [Release v0.1](https://github.com/Ngada2/TP.assite/releases/tag/v0.1) publiée.
 
+La seconde séance porte le total à **36 tests** : 8 tests CSV/API et un test complémentaire d'annulation. [CI sur main après PR #26](https://github.com/Ngada2/TP.assite/actions/runs/47321949747) : 36 tests, aucun échec, aucune erreur, aucun test ignoré. [Audit par injection de défaut](https://github.com/Ngada2/TP.assite/actions/runs/47321419675) : trois échecs attendus. Les PR #25 et #26 ont été approuvées par Enzo GAUDIOT et fusionnées.
+
 ## Points restant à approfondir
 
-Les revues argumentées restent à compléter : les approbations des PR #15 et #16 ont été enregistrées sans commentaire de revue. Les PR #2, #3, #12, #13 et #14 restent ouvertes au moment de cette mise à jour.
+Les revues argumentées restent à compléter : les approbations des PR #15, #16, #25 et #26 ont été enregistrées sans commentaire de revue. Les PR #2, #3, #12, #13 et #14 restent ouvertes au moment de cette mise à jour.
 
 Les registres sont stockés en mémoire et l'export CSV des réservations est disponible. Les bilans de vol sont renseignés manuellement. Les tests contrat indépendants du binôme restent à intégrer.
 
 ## Bilan
 
-Le projet couvre la gestion des personnes, des avions, des équipages, des vols, des réservations et des statistiques.
+Le projet couvre la gestion des personnes, des avions, des équipages, des vols, des réservations et des statistiques, ainsi que l'import CSV, l'export des réservations et l'intégration d'offres HTTP/JSON.
 
 ChatGPT a été utilisé pour l'organisation du projet, la génération du modèle et des méthodes, l'intégration des services, la création des tests et la documentation. Les résultats techniques ont été vérifiés avec Maven, JUnit et GitHub Actions.
