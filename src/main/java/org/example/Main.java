@@ -3,6 +3,8 @@ package org.example;
 import fr.isep.compagnie.*;
 import java.math.BigDecimal;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -27,6 +29,8 @@ public class Main {
                 System.out.println("23. Supprimer un élément | 24. Consulter un vol | 25. Consulter un rôle");
                 System.out.println("26. Enregistrer un bilan de vol | 27. Statistiques");
                 System.out.println("28. Rechercher des offres de vols (API)");
+                System.out.println("29. Importer les vols CSV | 30. Exporter une réservation CSV");
+                System.out.println("31. Importer les vols depuis l’API");
                 System.out.println("0. Quitter");
                 if (!sc.hasNextLine()) break;
                 String choix = sc.nextLine().trim();
@@ -99,11 +103,10 @@ public class Main {
                                 new BigDecimal(lire(sc,"Recettes en EUR (point décimal)"))));
                         case "27" -> rapport.afficher();
                         case "28" -> {
-                            FlightApiClient api = new HttpFlightApiClient();
                             String origine = lire(sc, "Code origine (ex. CDG)");
                             String destination = lire(sc, "Code destination (ex. FCO)");
                             try {
-                                List<OffreVol> offres = api.rechercherVols(origine, destination);
+                                List<OffreVol> offres = c.rechercherOffres(origine, destination);
                                 if (offres.isEmpty()) System.out.println("Aucune offre trouvée.");
                                 for (OffreVol offre : offres) {
                                     System.out.println(offre.code() + " : " + offre.origine() + " -> "
@@ -114,8 +117,33 @@ public class Main {
                                 System.out.println("Erreur API : " + e.getMessage());
                             }
                         }
+                        case "29" -> {
+                            List<Vol> importes = c.importFlights(Path.of(lire(sc, "Chemin CSV")));
+                            System.out.println(importes.size() + " vol(s) importé(s).");
+                            importes.forEach(System.out::println);
+                        }
+                        case "30" -> {
+                            Reservation r = c.obtenirReservations(lire(sc, "Numéro réservation"));
+                            if (r == null) {
+                                System.out.println("Réservation inconnue.");
+                                break;
+                            }
+                            c.saveReservationFile(Path.of(lire(sc, "Fichier CSV de destination")), r);
+                            System.out.println("Réservation exportée.");
+                        }
+                        case "31" -> {
+                            String origine = lire(sc, "Code origine");
+                            String destination = lire(sc, "Code destination");
+                            long minutes = Long.parseLong(lire(sc, "Durée estimée en minutes"));
+                            List<Vol> importes = c.importerVolsDepuisApi(origine, destination,
+                                    Duration.ofMinutes(minutes));
+                            System.out.println(importes.size() + " vol(s) importé(s).");
+                            importes.forEach(System.out::println);
+                        }
                         default -> System.out.println("Choix inconnu.");
                     }
+                } catch (IOException e) {
+                    System.out.println("Erreur de lecture/écriture : " + e.getMessage());
                 } catch (RuntimeException e) {
                     if (!sc.hasNextLine()) break;
                     System.out.println("Saisie invalide : " + e.getMessage());

@@ -1,6 +1,6 @@
 # Préparation des tests contrat CSV — séance 2
 
-Cette branche prépare les signatures et le format des fichiers. Les méthodes ne sont pas encore implémentées.
+Format et comportement des fonctions CSV.
 
 ## Import des vols
 
@@ -21,8 +21,6 @@ Le sujet illustre cinq colonnes (code, départ, arrivée, date, heure). Le const
 
 Utiliser des données fictives pour les essais. Ne pas publier des fichiers de passagers réels.
 
-## Travail du binôme
+## Validation
 
-Écrire les tests JUnit de ces méthodes sur une branche dédiée, avant leur implémentation (séance 2, p. 25–26). Vérifier que les résultats attendus correspondent au format retenu. Les signatures sont disponibles dans Compagnie.java pour permettre de compiler les tests. Les tests visant ces deux méthodes échoueront initialement tant qu'elles lèvent UnsupportedOperationException.
-
-La PR de préparation ne doit pas être fusionnée seule comme fonctionnalité terminée.
+Les aéroports doivent être enregistrés avant l'import. Les lignes invalides et doublons sont ignorés. Une erreur d'accès au fichier est signalée par IOException. L'export ajoute les lignes au fichier existant et échappe les champs contenant des séparateurs ou guillemets. Les tests contrat indépendants restent à intégrer.
