@@ -23,6 +23,8 @@ Outil utilisé : ChatGPT pour les interventions recensées ci-dessous.
 | 03/12/2026 | PR #17 | Assistance à la rédaction | Actualisation des statuts des PR, de la CI et de la publication de v0.1. |
 | 04/12/2026 | docs/journal-structure | Assistance à la rédaction | Réorganisation du journal selon le format de compte rendu ; conservation du détail des contributions, des adaptations et des résultats. |
 
+| 04/12/2026 | #21 / feat/api-vols-simulee | Génération du client API HTTP/JSON et du jeu d'offres simulées | OkHttp, Jackson, interface substituable et recherche par codes d'aéroport ; absence de clé en dur ; consultation séparée du planning, car les offres ne fournissent pas d'arrivée. Mockito ajouté au pom pour les tests à venir. |
+
 ## Démarche de travail
 
 L'application repose sur une architecture orientée objet pour gérer les personnes, les avions, les vols et les réservations. Les principaux choix techniques portent sur la centralisation des registres, l'héritage, les associations et la gestion des disponibilités horaires.

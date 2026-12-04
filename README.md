@@ -8,8 +8,11 @@ JDK 21 et Maven. Dans IntelliJ IDEA, ouvrir le dossier contenant le fichier pom.
 
 ```sh
 mvn clean verify
-java -cp target/classes org.example.Main
+mvn dependency:copy-dependencies
+java -cp "target/classes:target/dependency/*" org.example.Main
 ```
+
+Sous Windows, remplacer `:` par `;` dans le classpath. Dans IntelliJ, recharger le projet Maven puis exécuter `Main`.
 
 Le programme démarre avec un menu en console et des données vides.
 
@@ -47,3 +50,18 @@ La [compilation Maven et les 27 tests JUnit](https://github.com/Ngada2/TP.assite
 Organisation du binôme : travail en parallèle sur les mêmes fonctionnalités, comparaison des solutions, puis ajustements en commun.
 
 Les contributions assistées sont documentées dans [JOURNAL_IA.md](JOURNAL_IA.md).
+
+## API de vols simulée (séance 2)
+
+Dans un terminal à la racine du dépôt :
+
+```sh
+cd mock-api
+jwebserver -p 8000
+```
+
+Le fichier est accessible à l'adresse http://localhost:8000/flight-offers.json. Laisser ce serveur ouvert et lancer le programme dans un autre terminal ou IntelliJ. Choisir l'option 28 et saisir CDG puis FCO : l'offre TO350 est attendue. Une recherche LYS vers PRG donne TO761. Une route absente renvoie une liste vide.
+
+Le client utilise OkHttp pour HTTP et Jackson pour convertir le JSON. L'interface FlightApiClient permet de substituer un faux client lors des tests. FLIGHT_API_URL permet de changer l'adresse du serveur et FLIGHT_API_KEY est facultative ; aucune clé n'est enregistrée dans le dépôt. Le serveur local n'exige aucune clé.
+
+Les offres de l'exemple contiennent un départ et un prix, mais pas d'heure d'arrivée. La consultation n'insère donc pas encore de Vol dans le planning : une heure d'arrivée valide doit être fournie pour cette étape.

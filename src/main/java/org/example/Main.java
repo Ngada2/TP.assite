@@ -2,6 +2,7 @@ package org.example;
 
 import fr.isep.compagnie.*;
 import java.math.BigDecimal;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -25,6 +26,7 @@ public class Main {
                 System.out.println("20. Modifier personne | 21. Modifier aéroport | 22. Modifier avion");
                 System.out.println("23. Supprimer un élément | 24. Consulter un vol | 25. Consulter un rôle");
                 System.out.println("26. Enregistrer un bilan de vol | 27. Statistiques");
+                System.out.println("28. Rechercher des offres de vols (API)");
                 System.out.println("0. Quitter");
                 if (!sc.hasNextLine()) break;
                 String choix = sc.nextLine().trim();
@@ -96,6 +98,22 @@ public class Main {
                                 Integer.parseInt(lire(sc,"Passagers transportés")),
                                 new BigDecimal(lire(sc,"Recettes en EUR (point décimal)"))));
                         case "27" -> rapport.afficher();
+                        case "28" -> {
+                            FlightApiClient api = new HttpFlightApiClient();
+                            String origine = lire(sc, "Code origine (ex. CDG)");
+                            String destination = lire(sc, "Code destination (ex. FCO)");
+                            try {
+                                List<OffreVol> offres = api.rechercherVols(origine, destination);
+                                if (offres.isEmpty()) System.out.println("Aucune offre trouvée.");
+                                for (OffreVol offre : offres) {
+                                    System.out.println(offre.code() + " : " + offre.origine() + " -> "
+                                            + offre.destination() + " | " + offre.depart()
+                                            + " | " + offre.prix() + " EUR");
+                                }
+                            } catch (IOException e) {
+                                System.out.println("Erreur API : " + e.getMessage());
+                            }
+                        }
                         default -> System.out.println("Choix inconnu.");
                     }
                 } catch (RuntimeException e) {

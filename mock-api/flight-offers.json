@@ -1,0 +1,16 @@
+[
+  {
+    "code": "TO350",
+    "origine": "CDG",
+    "destination": "FCO",
+    "depart": "2026-12-25T10:15",
+    "prix": 89
+  },
+  {
+    "code": "TO761",
+    "origine": "LYS",
+    "destination": "PRG",
+    "depart": "2026-12-25T12:25",
+    "prix": 120.5
+  }
+]
