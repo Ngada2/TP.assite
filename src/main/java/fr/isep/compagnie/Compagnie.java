@@ -1,6 +1,11 @@
 package fr.isep.compagnie;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.Duration;
+import java.time.DateTimeException;
+import java.util.Objects;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -16,6 +21,12 @@ public class Compagnie {
     private final GestionVols<Vol> gestionVols = new GestionVols<>(vols, Vol::marquerAnnule);
     private final GestionReservations<Reservation> gestionReservations =
             new GestionReservations<>(reservations, Reservation::marquerAnnulee);
+
+    private final FlightApiClient api;
+
+    public Compagnie() { this(new HttpFlightApiClient()); }
+
+    public Compagnie(FlightApiClient api) { this.api = Objects.requireNonNull(api); }
 
     public boolean ajouterPersonne(Personne p) {
         if (p == null) return false;
@@ -65,6 +76,40 @@ public class Compagnie {
         }
         for (Vol v : liste) planifierVol(v);
         return true;
+    }
+
+    public List<Vol> importFlights(Path fichier) throws IOException {
+        return FichiersCsv.importFlights(this, fichier);
+    }
+
+    public void saveReservationFile(Path fichier, Reservation reservation) throws IOException {
+        FichiersCsv.saveReservationFile(fichier, reservation);
+    }
+
+    public List<OffreVol> rechercherOffres(String origine, String destination) throws IOException {
+        return api.rechercherVols(origine, destination);
+    }
+
+    public List<Vol> importerVolsDepuisApi(String origine, String destination, Duration duree)
+            throws IOException {
+        if (duree == null || duree.isZero() || duree.isNegative()) {
+            throw new IllegalArgumentException("Durée positive obligatoire");
+        }
+        List<Vol> resultat = new ArrayList<>();
+        for (OffreVol offre : rechercherOffres(origine, destination)) {
+            if (offre == null || offre.depart() == null) continue;
+            Aeroport dep = obtenirAeroport(offre.origine());
+            Aeroport arr = obtenirAeroport(offre.destination());
+            if (dep == null || arr == null) continue;
+            try {
+                LocalDateTime depart = LocalDateTime.parse(offre.depart());
+                Vol vol = new Vol(offre.code(), dep, arr, depart, depart.plus(duree));
+                if (planifierVol(vol)) resultat.add(vol);
+            } catch (IllegalArgumentException | DateTimeException e) {
+                // Ignorer les offres invalides.
+            }
+        }
+        return resultat;
     }
 
     public Vol obtenirVol(String numero) { return gestionVols.obtenirVol(numero); }

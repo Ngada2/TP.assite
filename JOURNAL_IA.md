@@ -25,6 +25,12 @@ Outil utilisé : ChatGPT pour les interventions recensées ci-dessous.
 
 | 04/12/2026 | #21 / feat/api-vols-simulee | Génération du client API HTTP/JSON et du jeu d'offres simulées | OkHttp, Jackson, interface substituable et recherche par codes d'aéroport ; absence de clé en dur ; consultation séparée du planning, car les offres ne fournissent pas d'arrivée. Mockito ajouté au pom pour les tests à venir. |
 
+| 04/12/2026 | #20 / PR #26 | Génération des fonctions CSV et intégration au menu | Lecture UTF-8, contrôle des lignes et des doublons, export en ajout avec échappement des champs ; format complété par les horaires d'arrivée. |
+| 04/12/2026 | #21 / PR #26 | Import des offres API dans le registre | Client injecté via une interface ; durée estimée saisie par l'utilisateur, aéroports existants et contrôle des doublons. |
+| 04/12/2026 | PR #25 | Correction de la configuration Maven | BOM JUnit 5.11.4 pour aligner les dépendances transitives de Mockito ; CI de la PR réussie. |
+
+| 04/12/2026 | PR #26 | Génération de tests complémentaires de validation après implémentation | 8 tests CSV/API et un test d'annulation ; fichiers temporaires, Mockito sans réseau, contrôles des doublons, accents, erreurs et annulations répétées. Ces tests ne constituent pas les tests contrat préalables du binôme. |
+
 ## Démarche de travail
 
 L'application repose sur une architecture orientée objet pour gérer les personnes, les avions, les vols et les réservations. Les principaux choix techniques portent sur la centralisation des registres, l'héritage, les associations et la gestion des disponibilités horaires.
@@ -58,7 +64,7 @@ La compilation Maven sous Java 21 et les 27 tests JUnit ont réussi :
 
 Les revues argumentées restent à compléter : les approbations des PR #15 et #16 ont été enregistrées sans commentaire de revue. Les PR #2, #3, #12, #13 et #14 restent ouvertes au moment de cette mise à jour.
 
-Les données sont stockées en mémoire. Les bilans de vol sont renseignés manuellement.
+Les registres sont stockés en mémoire et l'export CSV des réservations est disponible. Les bilans de vol sont renseignés manuellement. Les tests contrat indépendants du binôme restent à intégrer.
 
 ## Bilan
 
