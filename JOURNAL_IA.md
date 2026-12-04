@@ -29,6 +29,8 @@ Outil utilisé : ChatGPT pour les interventions recensées ci-dessous.
 | 04/12/2026 | #21 / PR #26 | Import des offres API dans le registre | Client injecté via une interface ; durée estimée saisie par l'utilisateur, aéroports existants et contrôle des doublons. |
 | 04/12/2026 | PR #25 | Correction de la configuration Maven | BOM JUnit 5.11.4 pour aligner les dépendances transitives de Mockito ; CI de la PR réussie. |
 
+| 04/12/2026 | PR #26 | Génération de tests complémentaires de validation après implémentation | 8 tests CSV/API et un test d'annulation ; fichiers temporaires, Mockito sans réseau, contrôles des doublons, accents, erreurs et annulations répétées. Ces tests ne constituent pas les tests contrat préalables du binôme. |
+
 ## Démarche de travail
 
 L'application repose sur une architecture orientée objet pour gérer les personnes, les avions, les vols et les réservations. Les principaux choix techniques portent sur la centralisation des registres, l'héritage, les associations et la gestion des disponibilités horaires.
