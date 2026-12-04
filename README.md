@@ -1,6 +1,6 @@
 # Gestion de compagnie aérienne — Groupe 7
 
-Version de référence pour la gestion des personnes, des avions, des vols et des réservations d'une compagnie aérienne.
+Application Java de gestion des personnes, des avions, des vols et des réservations d'une compagnie aérienne.
 
 ## Installation
 
@@ -32,6 +32,8 @@ Le programme démarre avec un menu en console et des données vides.
 - Aeroport, Avion, Vol, Reservation : modèle de gestion.
 - Compagnie : coordination des opérations et vérifications.
 - StockageCrud et services : stockage et fonctions de recherche/annulation/affectation.
+- FichiersCsv : import des vols et export des réservations.
+- FlightApiClient, HttpFlightApiClient, OffreVol : consultation et intégration des offres.
 - Main : menu console.
 
 ## Choix techniques
@@ -40,7 +42,7 @@ Les identifiants sont uniques dans chaque registre. Les créneaux contigus sont 
 
 ## Tests
 
-La [compilation Maven et les 27 tests JUnit](https://github.com/Ngada2/TP.assite/actions/runs/47167497754) sont validés : 12 tests de services, 11 tests métier et 4 tests de statistiques.
+La [compilation Maven et les 36 tests JUnit](https://github.com/Ngada2/TP.assite/actions/runs/47321949747) sont validés sur main le 4 décembre 2026 : 12 tests de services, 11 tests métier, 4 tests de statistiques, 8 tests CSV/API et 1 test complémentaire d'annulation. Les tests Mockito ne nécessitent pas de serveur HTTP. L'audit de non-régression est décrit dans [docs/AuditTests.md](docs/AuditTests.md).
 
 ## Contributions
 
@@ -69,3 +71,7 @@ L'option 31 importe les offres dans le planning après saisie d'une durée estim
 ## Fichiers CSV
 
 Enregistrer les aéroports CDG, FCO, LYS et PRG, puis utiliser l'option 29 avec `exemples/Vols.csv`. L'option 30 exporte une réservation existante dans un fichier CSV en UTF-8. Les lignes déjà enregistrées sont conservées ; une ligne par vol. Utiliser uniquement des données fictives pour la démonstration. Voir [format CSV](docs/ContratCSV.md).
+
+## Limites
+
+Les registres ne sont pas rechargés automatiquement au démarrage. L'export CSV est un historique des écritures, pas une base de données. Le serveur HTTP contient des offres fictives ; les horaires d'arrivée estimés ne sont pas des données commerciales réelles. Le bonus JDBC n'est pas implémenté.
