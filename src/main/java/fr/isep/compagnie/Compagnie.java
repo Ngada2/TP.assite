@@ -1,5 +1,7 @@
 package fr.isep.compagnie;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -65,6 +67,14 @@ public class Compagnie {
         }
         for (Vol v : liste) planifierVol(v);
         return true;
+    }
+
+    public List<Vol> importFlights(Path fichier) throws IOException {
+        throw new UnsupportedOperationException("Import CSV à implémenter après les tests contrat");
+    }
+
+    public void saveReservationFile(Path fichier, Reservation reservation) throws IOException {
+        throw new UnsupportedOperationException("Écriture CSV à implémenter après les tests contrat");
     }
 
     public Vol obtenirVol(String numero) { return gestionVols.obtenirVol(numero); }
