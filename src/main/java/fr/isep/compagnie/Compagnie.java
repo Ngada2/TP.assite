@@ -222,7 +222,7 @@ public class Compagnie {
     public boolean annulerReservation(String numero) {
         Reservation r = obtenirReservations(numero);
         if (r == null || r.estAnnulee()) return false;
-        for (Vol v : r.getVols()) v.retirerPassager(r.getPassager());
+        // Défaut volontaire pour vérifier la détection par les tests.
         return gestionReservations.annulerReservation(numero);
     }
 
